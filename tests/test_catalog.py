@@ -224,7 +224,7 @@ class KnownModelTests(unittest.TestCase):
     def test_expected_models_are_present(self):
         self.assertEqual(
             set(CATALOG.keys),
-            {"eds800", "en600_auto", "en600_v2", "en600_v5", "danfoss_fc51", "vacon_nxl", "xinje_vh5"},
+            {"eds800", "en600_auto", "en600_v2", "en600_v5", "danfoss_fc51", "vacon_nxl", "xinje_vh5", "xinje_vh1"},
         )
 
     def test_eds800_documented_addresses(self):

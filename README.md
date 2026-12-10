@@ -1,6 +1,6 @@
 # Inverter Parameter Editor
 
-**Version 3.8.0**
+**Version 3.8.1**
 
 A Tkinter desktop application for reading, editing, backing up, and restoring
 ENC, Danfoss, VACON and XINJE inverter parameters over Modbus RTU or native Danfoss FC.
@@ -92,6 +92,31 @@ Legacy entries that differ between the Russian and English V2 manuals are
 reconciled explicitly and show a source note in the parameter details panel.
 
 ## Supported inverter profiles
+
+### XINJE VH1-43P7-B
+
+Select **XINJE → VH1-43P7-B — 3.7 kW / 380 V**. This is a separate
+profile from VH5, built from the [XINJE VH1 manual](https://cdn-en.xinje.com/VH1%20frequency%20inverter%20user%20manual.pdf)
+(INV C 11 20230629 1.0). The profile contains 549 rows across 22 groups,
+including 293 editable settings. Parameter names and group titles are available
+in Russian. The diagnostics panel decodes the operating state and active fault.
+
+The PC connection preset is **Modbus RTU, 19200 baud, 8E1, address 1**,
+from the factory P9 settings. Match the actual drive's settings if they have
+been changed. This profile does not support Modbus ASCII. P9 settings can
+be read but are not written from the editor.
+
+Only explicitly edited, reviewed settings are sent to the drive, even with
+**Write all**; importing a backup does not queue a bulk restore. Ramp groups
+1–4 depend on PC-09, which is read again before a dependent write. Only change
+settings with the machine in a safe state. Unconfirmed digit fields,
+firmware-dependent stop settings P5-34 through P5-39, and service operations
+stay read-only. Start/stop, speed commands, remote reset
+and fault-history parameters without published addresses are not exposed.
+The V3.7.49 unit shown on the nameplate has not yet been tested over RS-485.
+
+To regenerate the profile, use `tools/extract_vh1_parameters.py` with the
+official English manual and the [Russian edition](https://download.plcsystems.ru/Xinje/docs/VH1_frequency_inverter_user_manual_ru.pdf).
 
 ### XINJE VH5-45P5-B
 

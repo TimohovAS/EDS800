@@ -146,6 +146,32 @@ class EditorWindowTests(unittest.TestCase):
         self.assertFalse(self.app.diagnostics_window.reset.winfo_manager())
         self.app.diagnostics_window.close()
 
+    def test_vh1_is_selectable_next_to_vh5_and_decodes_active_fault(self):
+        self.app.set_language("ru")
+        self.app.open_connection_settings()
+        dialog = self.app.connection_dialog
+        dialog.manufacturer.set("XINJE")
+        dialog.manufacturer_changed()
+        vh1_label = CATALOG["xinje_vh1"].label("ru")
+        vh5_label = CATALOG["xinje_vh5"].label("ru")
+        self.assertEqual(set(dialog.model_entry["values"]), {vh1_label, vh5_label})
+        dialog.model.set(vh1_label)
+        dialog.model_changed()
+        self.assertTrue(dialog.apply())
+        self.assertEqual(self.app.profile.key, "xinje_vh1")
+        self.assertEqual(len(self.app.rows), 549)
+        self.assertEqual(self.app.selected_profile_label.get(), vh1_label)
+        self.assertIn("19200 8E1", self.app.link_text.get())
+        self.app.open_diagnostics(auto_read=False)
+        try:
+            self.app._diagnostics_finished({"MB.00": 3, "MB.16": 44})
+            output = self.app.diagnostics_window.text.get("1.0", "end")
+            self.assertIn("Остановлен", output)
+            self.assertIn("Тайм-аут", output)
+            self.assertFalse(self.app.diagnostics_window.reset.winfo_manager())
+        finally:
+            self.app.diagnostics_window.close()
+
     def test_xinje_time_rows_unlock_after_selector_is_read(self):
         self.app._activate_profile(CATALOG["xinje_vh5"])
         self.app.set_language("ru")

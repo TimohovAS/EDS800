@@ -1,0 +1,175 @@
+{
+  "tables": {
+    "faults": {
+      "0": {
+        "en": "No fault",
+        "ru": "Нет аварии"
+      },
+      "1": {
+        "en": "Acceleration over current",
+        "ru": "Сверхток при разгоне"
+      },
+      "2": {
+        "en": "Deceleration over current",
+        "ru": "Сверхток при торможении"
+      },
+      "3": {
+        "en": "Constant speed over current",
+        "ru": "Сверхток при постоянной скорости"
+      },
+      "4": {
+        "en": "Acceleration over voltage",
+        "ru": "Перенапряжение при разгоне"
+      },
+      "5": {
+        "en": "Deceleration over voltage",
+        "ru": "Перенапряжение при торможении"
+      },
+      "6": {
+        "en": "Constant speed over voltage",
+        "ru": "Перенапряжение при постоянной скорости"
+      },
+      "7": {
+        "en": "Buffer resistance overload fault",
+        "ru": "Перегрузка зарядного резистора"
+      },
+      "8": {
+        "en": "Under voltage fault",
+        "ru": "Пониженное напряжение"
+      },
+      "9": {
+        "en": "Inverter overload",
+        "ru": "Перегрузка преобразователя"
+      },
+      "10": {
+        "en": "Motor overload",
+        "ru": "Перегрузка двигателя"
+      },
+      "11": {
+        "en": "Input phase loss",
+        "ru": "Потеря входной фазы"
+      },
+      "12": {
+        "en": "Output phase loss",
+        "ru": "Потеря выходной фазы"
+      },
+      "13": {
+        "en": "Radiator overheating",
+        "ru": "Перегрев радиатора"
+      },
+      "14": {
+        "en": "Contactor fault",
+        "ru": "Ошибка контактора"
+      },
+      "15": {
+        "en": "Current detection fault",
+        "ru": "Ошибка измерения тока"
+      },
+      "16": {
+        "en": "Motor tuning fault",
+        "ru": "Ошибка автонастройки двигателя"
+      },
+      "17": {
+        "en": "Code disk fault",
+        "ru": "Ошибка энкодера"
+      },
+      "18": {
+        "en": "Short circuit fault of motor to ground",
+        "ru": "Замыкание двигателя на землю"
+      },
+      "20": {
+        "en": "Wave by wave current limiting fault",
+        "ru": "Ошибка поциклового ограничения тока"
+      },
+      "21": {
+        "en": "Magnetic pole position detection failed",
+        "ru": "Ошибка определения положения полюса"
+      },
+      "22": {
+        "en": "UVW signal feedback error",
+        "ru": "Ошибка обратной связи UVW"
+      },
+      "23": {
+        "en": "Brake resistance short circuit",
+        "ru": "Короткое замыкание тормозного резистора"
+      },
+      "26": {
+        "en": "SVC stall fault",
+        "ru": "Срыв SVC"
+      },
+      "43": {
+        "en": "External fault",
+        "ru": "Внешняя авария"
+      },
+      "44": {
+        "en": "Communication (timeout) fault",
+        "ru": "Тайм-аут связи"
+      },
+      "45": {
+        "en": "EEPORM read / write fault",
+        "ru": "Ошибка чтения/записи EEPROM"
+      },
+      "46": {
+        "en": "Operation time arrival",
+        "ru": "Истекло заданное время работы"
+      },
+      "47": {
+        "en": "Power on time arrival",
+        "ru": "Истекло заданное время под напряжением"
+      },
+      "48": {
+        "en": "User defined fault 1",
+        "ru": "Пользовательская авария 1"
+      },
+      "49": {
+        "en": "User defined fault 2",
+        "ru": "Пользовательская авария 2"
+      },
+      "50": {
+        "en": "PID feedback loss during operation",
+        "ru": "Потеря обратной связи ПИД"
+      },
+      "51": {
+        "en": "Switch motor during operation",
+        "ru": "Переключение двигателя во время работы"
+      },
+      "52": {
+        "en": "Speed feedback deviation too large",
+        "ru": "Большое отклонение скорости"
+      },
+      "53": {
+        "en": "Motor over speed",
+        "ru": "Превышение скорости двигателя"
+      },
+      "54": {
+        "en": "Motor over temperature",
+        "ru": "Перегрев двигателя"
+      }
+    },
+    "states": {
+      "1": {
+        "en": "Forward operation",
+        "ru": "Вращение вперёд"
+      },
+      "2": {
+        "en": "Reverse operation",
+        "ru": "Вращение назад"
+      },
+      "3": {
+        "en": "Stopped",
+        "ru": "Остановлен"
+      }
+    }
+  },
+  "fields": {
+    "MB.00": {
+      "kind": "code",
+      "table": "states"
+    },
+    "MB.16": {
+      "kind": "code",
+      "table": "faults",
+      "zero_key": "diag.no_fault"
+    }
+  }
+}
